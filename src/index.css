@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #04211c;
+  }
+  body {
+    @apply font-sans antialiased;
+    color: #edf5f2;
+    background-color: #04211c;
+    min-height: 100vh;
+  }
+  ::placeholder {
+    color: rgba(237, 245, 242, 0.4);
+  }
+  /* autofill browser tidak merusak tema gelap */
+  input:-webkit-autofill {
+    -webkit-text-fill-color: #edf5f2;
+    box-shadow: 0 0 0 40px #0b3a32 inset;
+  }
+}
+
+@layer components {
+  /* ---------- Latar: cahaya lentera di malam hari ---------- */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #04211c;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    will-change: transform;
+  }
+  .orb-a {
+    width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax;
+    background: #0e7c66; opacity: 0.55;
+    animation: drift-a 38s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    width: 34vmax; height: 34vmax; right: -10vmax; top: 24vh;
+    background: #c9a227; opacity: 0.28;
+    animation: drift-b 46s ease-in-out infinite alternate;
+  }
+  .orb-c {
+    width: 40vmax; height: 40vmax; left: 12vw; bottom: -22vmax;
+    background: #17507a; opacity: 0.5;
+    animation: drift-a 52s ease-in-out infinite alternate-reverse;
+  }
+  /* kisi mashrabiya sangat tipis */
+  .lattice {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ---------- Kaca ---------- */
+  .glass {
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(26px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 24px 60px -24px rgba(0, 0, 0, 0.65);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(8, 48, 40, 0.92); }
+  }
+  .glass-q {
+    border-radius: 22px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .glass-q:focus-within {
+    border-color: rgba(230, 196, 92, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 0 0 4px rgba(230, 196, 92, 0.12),
+      0 24px 60px -24px rgba(0, 0, 0, 0.65);
+  }
+  .glass-q.has-error {
+    border-color: rgba(255, 138, 120, 0.7);
+  }
+
+  .g-input {
+    width: 100%;
+    border-radius: 14px;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    color: #edf5f2;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .g-input:focus {
+    border-color: #e6c45c;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 4px rgba(230, 196, 92, 0.18);
+  }
+  .g-input.has-error { border-color: #ff8a78; }
+  .g-input:disabled { opacity: 0.55; }
+
+  .btn-gold {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 9999px; padding: 0.8rem 1.75rem;
+    font-weight: 700; font-size: 0.95rem;
+    color: #062b24; background: #e6c45c;
+    box-shadow: 0 10px 30px -10px rgba(230, 196, 92, 0.6);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-gold:hover:not(:disabled) { background: #f0d37c; transform: translateY(-1px); }
+  .btn-gold:active:not(:disabled) { transform: translateY(0); }
+  .btn-gold:disabled { opacity: 0.7; cursor: not-allowed; }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 9999px; padding: 0.8rem 1.4rem;
+    font-weight: 600; font-size: 0.9rem; color: #edf5f2;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background 0.15s;
+  }
+  .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+  .btn-ghost:disabled { opacity: 0.5; }
+}
+
+/* ---------- Animasi ---------- */
+@keyframes drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(7vw, 6vh, 0); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-8vw, -5vh, 0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes slow-spin { to { transform: rotate(360deg); } }
+
+.draw { stroke-dasharray: 1; animation: draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.spin-slow { transform-origin: 100px 100px; animation: slow-spin 60s linear infinite; }
+
+:focus-visible { outline: 2px solid #e6c45c; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
