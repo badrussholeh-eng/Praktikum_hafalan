@@ -29,7 +29,7 @@ npm run dev
 4. **Deploy** (atau Redeploy jika variabel ditambahkan setelahnya).
 
 ## Catatan
-- Kolom di Sheet: `Timestamp | Nama Lengkap | Total Waktu Ziyadah (Menit) [X] | Total Halaman Lancar [Y]`.
+- Kolom di Sheet: `Timestamp | Nama Lengkap | Rata-rata Waktu Ziyadah (Menit/Hari) [X] | Total Halaman Lancar (Halaman/Minggu) [Y]`.
 - X dan Y tersimpan sebagai Number, jadi bisa langsung dipakai `=CORREL(C:C; D:D)`
   (gunakan koma `,` sebagai pemisah jika locale Sheet-mu Indonesia).
 - Karena memakai `mode: 'no-cors'`, browser tidak bisa membaca balasan server. Aplikasi menganggap sukses

@@ -9,8 +9,8 @@ const SHEET_NAME = 'Data'; // nama tab; dibuat otomatis jika belum ada
 const HEADERS = [
   'Timestamp',
   'Nama Lengkap',
-  'Total Waktu Ziyadah (Menit) [X]',
-  'Total Halaman Lancar [Y]',
+  'Rata-rata Waktu Ziyadah (Menit/Hari) [X]',
+  'Total Halaman Lancar (Halaman/Minggu) [Y]',
 ];
 
 function getSheet_() {
